@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="pa">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Punjabi Kabaddi Scoreboard</title>
+<style>
+*{box-sizing:border-box}
+body{
+margin:0;background:#101820;color:white;
+font-family:Arial,sans-serif;text-align:center;
+}
+header{background:#d99b19;padding:15px;color:#111;font-size:24px;font-weight:bold}
+.board{display:flex;justify-content:space-around;align-items:center;padding:25px 5px}
+.team{width:44%;background:#202e3b;padding:18px;border-radius:12px}
+.team input{width:100%;padding:10px;text-align:center;font-size:18px}
+.score{font-size:65px;font-weight:bold;margin:15px}
+button{padding:13px 17px;margin:5px;border:0;border-radius:7px;font-size:17px;font-weight:bold}
+.plus{background:#16a34a;color:white}
+.minus{background:#dc2626;color:white}
+.timer{font-size:48px;color:#ffd166;margin:15px}
+.controls{padding:15px}
+.controls button{background:#d99b19}
+</style>
+</head>
+<body>
+<header>🏆 ਪੰਜਾਬੀ ਕਬੱਡੀ ਸਕੋਰਬੋਰਡ</header>
+<div class="board">
+<div class="team">
+<input id="nameA" value="TEAM A">
+<div class="score" id="scoreA">0</div>
+<button class="plus" onclick="add('A',1)">+1</button>
+<button class="plus" onclick="add('A',2)">+2</button>
+<button class="minus" onclick="add('A',-1)">-1</button>
+</div>
+<div class="team">
+<input id="nameB" value="TEAM B">
+<div class="score" id="scoreB">0</div>
+<button class="plus" onclick="add('B',1)">+1</button>
+<button class="plus" onclick="add('B',2)">+2</button>
+<button class="minus" onclick="add('B',-1)">-1</button>
+</div>
+</div>
+<div class="timer" id="timer">20:00</div>
+<div class="controls">
+<button onclick="start()">START</button>
+<button onclick="pause()">PAUSE</button>
+<button onclick="resetTimer()">RESET TIMER</button>
+<button onclick="resetScore()">RESET SCORE</button>
+</div>
+<script>
+let a=0,b=0,seconds=1200,interval=null;
+function add(t,n){
+if(t==='A'){a=Math.max(0,a+n);document.getElementById('scoreA').innerText=a}
+else{b=Math.max(0,b+n);document.getElementById('scoreB').innerText=b}
+}
+function show(){
+document.getElementById('timer').innerText=
+String(Math.floor(seconds/60)).padStart(2,'0')+':'+
+String(seconds%60).padStart(2,'0');
+}
+function start(){
+if(interval)return;
+interval=setInterval(()=>{
+if(seconds>0){seconds--;show()}
+else pause();
+},1000);
+}
+function pause(){clearInterval(interval);interval=null}
+function resetTimer(){pause();seconds=1200;show()}
+function resetScore(){
+a=0;b=0;
+document.getElementById('scoreA').innerText=0;
+document.getElementById('scoreB').innerText=0;
+}
+show();
+</script>
+</body>
+</html>
